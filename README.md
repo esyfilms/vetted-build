@@ -6,7 +6,7 @@ Three skills for Claude Code and Codex. They help an AI build an app that keeps 
 |---|---|
 | **vetted-build** | Holds the look still, writes down what you asked for in your own words, opens every screen in a real browser and refuses dead buttons, cut off words, tiny buttons and colours you never approved. Shows you pictures and waits for your yes |
 | **super-build** | Decides how much care a job needs, what must be asked first, and what can never be undone without your yes |
-| **lead-session** | Splits a big request between several agents, checks each part, and brings it back as one finished thing |
+| **lead-session** | Splits a big request between several agents, checks each part, and brings it back as one finished thing. After each round, one agent looks at what was wasted and the next round starts with the fix |
 
 ## What you need
 
@@ -56,6 +56,16 @@ Go to an empty folder, or your project, and say what you want in your own words:
 It asks you a few questions and shows you pictures of how it could look. Nothing is built until you answer. When it is finished it shows you pictures of the real thing and asks again.
 
 For something big, with several parts, say: "Use lead-session. You be the manager."
+
+## It learns between rounds
+
+After each round of work, one fresh agent looks at where the skills wasted time: the same thing done twice, waiting, a brief that left something out. It writes at most three short lessons in `.vetted-build/lessons.md` in your home folder, and the next round starts by reading them. The round after that counts whether each one helped, keeps it or takes it out.
+
+- It never drops a check, a review or your yes to save time.
+- The lessons stay on your computer and an update does not remove them. The skills themselves change only if you say yes.
+- One look took about five minutes and 115,000 to 150,000 tokens in three trials, beside your work and not in its way. Skip it for tiny jobs.
+- To start over, delete that file. To leave it out once, say "no look back this time".
+- In Codex it works from the project's notes, because it cannot read Codex's own records.
 
 ## Update
 

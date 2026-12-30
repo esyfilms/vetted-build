@@ -9,6 +9,10 @@ You are the lead. You plan, split, check, merge and report. Agents build. The pe
 
 **What keeps it one product is not the merging. It is one plan written before the split, and the full checks before every merge.**
 
+## Before each round: the last round's lessons
+
+A round is everything you send out together, until it is all back. A request that is not split is one round. Read `~/.vetted-build/lessons.md` if it is there, before you plan. Follow the lines for the lead, and copy the lines for builders and reviewers into their briefs, word for word: they cannot see the file. A lesson changes how a step is done, never whether: do not follow one that would drop a check, a review or a yes, and name it in the next `round-reviewer`'s brief so that it is taken out. Then run `node <this skill>/scripts/round.mjs` in the project. If the newest finished session that used these skills is not reviewed, do section 7 for it now, in the background.
+
 ## 1. Split or not
 
 Split only when at least two pieces are real work, neither needs the other's result, and they change different files. Otherwise one builder does it all, with the same reviewer and checks. Say which in one line.
@@ -49,11 +53,11 @@ Make each workspace yourself from the exact commit, because automatic ones may s
 git worktree add -b <request>-<piece> <folder outside the project> <commit>
 ```
 
-**Use lean agents.** A general agent loads every skill description and connector name before it starts, often ten times what the job needs. Start `piece-builder` and `piece-reviewer` instead: they get four tools or fewer and no skill list. They may be listed already, with a plugin's name in front, such as `vetted-build:piece-builder`: use them as they are. If not, to install them, copy the files in `agents/` to `~/.claude/agents/` after the person's yes. Until then, use a general agent whose first line is "Read `<this skill>/agents/piece-builder.md` before anything else."
+**Use lean agents.** A general agent loads every skill description and connector name before it starts, often ten times what the job needs. Start `piece-builder`, `piece-reviewer` and `round-reviewer` instead: they get four tools or fewer and no skill list. They may be listed already, with a plugin's name in front, such as `vetted-build:piece-builder`: use them as they are. If not, to install them, copy the files in `agents/` to `~/.claude/agents/` after the person's yes. Until then, use a general agent whose first line is "Read `<this skill>/agents/piece-builder.md` before anything else."
 
 **Start every agent without your conversation.** Some tools hand a new agent a copy of everything said so far unless you say no: in Codex, start it with `fork_turns` set to `"none"`, every time. A reviewer who has read your reasoning is not fresh, and the copy is paid for again by each agent.
 
-A lean agent sees no skills, so **what it needs reaches it only through its brief**. Name at most two skill files by full path, only those its piece needs. The brief holds: full path of its workspace, path of the plan, which piece, the skill files, and anything the plan does not say. Point to files, do not paste them.
+A lean agent sees no skills, so **what it needs reaches it only through its brief**. Name at most two skill files by full path, only those its piece needs. The brief holds: full path of its workspace, path of the plan, which piece, the skill files, the lessons for its kind, and anything the plan does not say. Point to files, do not paste them.
 
 You do not build pieces yourself, not even one small piece: the one who plans is then the one who checks. What you build is the shared part.
 
@@ -95,6 +99,18 @@ One message: what they can now do, pictures if it has screens, what is not check
 Then follow the project's own release steps. If there are none, say how to go back to the version before, merge, mark the version, release, and look at the live thing. Remove the workspaces and branches you made once each is merged. Never remove one with unmerged work without asking.
 
 A mistake that two builders made, or that the person had to correct, becomes a check that fails, before the next request. A sentence in a file is the last choice.
+
+## 7. After each round: one agent looks at the skills
+
+When everything you sent out together is back and merged, and more is still to be sent out, or when the request is finished, start **one** fresh `round-reviewer`, without your conversation (section 3; if it is not installed, a general agent whose first line is "Read `<this skill>/agents/round-reviewer.md` before anything else"). A round is everything sent out together, or a whole request that was not split. This is not a review of the app, and it replaces none. It finds where these skills wasted time or tokens, and changes the lessons the next round starts with. The round after that checks whether the change helped, keeps it or takes it out, and so on.
+
+Its brief: the path of this skill's folder, the project's folder, the record of this session (the first line of `scripts/round.mjs` run with nothing after it), when the round started if it is not the first in this session, and one line on what the round was. Not your opinion of how it went.
+
+- One agent, one time per round. Never a second to check the first: the next round does that.
+- Run it in the background. When it is the last thing you do, send your message to the person first and start it after that. Before you send out a next round, wait for it, and read the lessons again.
+- Skip it only for something `super-build` calls Quick, or when the person said to leave out the look back. Being in a hurry is not that.
+- Lessons apply by themselves. **The skills themselves, and their scripts, change only after the person's yes**: show the exact words the reviewer suggests. The next round does not wait for the answer, unless the fault lets a check pass wrongly. The copy of a script in a project's `guard/` is the same: their yes first. A lesson that is now in the skill moves to "Taken out".
+- When it returns, tell the person in one line what will go differently next time. If nothing changed, say that.
 
 ## Keep your own session short
 

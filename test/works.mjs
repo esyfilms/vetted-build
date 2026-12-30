@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Does the checker work on this computer? Makes a tiny plant app in a temporary folder, checks it,
-// then breaks it in six ways and sees each one caught. Nothing outside that folder is touched.
+// then breaks it in six ways and sees each one caught. Then sums up a made-up round of work. Nothing outside that folder is touched.
 //   node test/works.mjs
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const scripts = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'vetted-build', 'scripts');
 const all = mkdtempSync(join(tmpdir(), 'vetted build ')), box = join(all, 'plants'); mkdirSync(box); // a space in the path, on purpose
+const round = join(scripts, '..', '..', 'lead-session', 'scripts', 'round.mjs');
 const put = (f, t) => { mkdirSync(dirname(join(box, f)), { recursive: true }); writeFileSync(join(box, f), t); };
 const run = (...a) => { const r = spawnSync(process.execPath, a, { cwd: box, encoding: 'utf8', timeout: 240000 }); return { ok: r.status === 0, out: `${r.stdout}${r.stderr}` }; };
 let bad = 0; const say = (ok, what, out = '') => { console.log(`${ok ? 'ok    ' : 'FAILED'} ${what}`); if (!ok) { bad++; console.log(out.trim().split('\n').slice(-25).map((l) => '       ' + l).join('\n')); } };
@@ -70,6 +71,16 @@ try {
     const r = await runIn(copy, cmd); say(!r.ok && expect.test(r.out), what, r.ok ? 'It passed, and should not have.' : r.out);
   };
   let next = 0; await Promise.all([0, 1, 2].map(async () => { while (next < breaks.length) { const n = next++; await one(breaks[n], n); } }));
+
+  // The look back after a round: sums up a record, and refuses a lessons file that is out of order.
+  const rec = join(all, 'abc.jsonl'), notes = join(all, 'lessons.md'), row = (type, sec, content, usage) => JSON.stringify({ type, timestamp: `2026-01-01T10:00:${sec}.000Z`, message: { id: 'same answer', content, usage } });
+  const again = [1, 2].flatMap((n) => [row('assistant', `0${n}`, [{ type: 'tool_use', id: `${n}`, name: 'Bash', input: { command: 'npm test' } }], { output_tokens: 7 }), row('user', `3${n}`, [{ type: 'tool_result', tool_use_id: `${n}`, content: 'no such script', is_error: true }])]);
+  writeFileSync(rec, [row('user', '00', 'Build me a plant app'), ...again, 'half a line {'].join('\n'));
+  process.env.VETTED_LESSONS = notes;
+  r = run(round, rec); say(r.ok && /2 times: npm test/.test(r.out) && /not 0: 2/.test(r.out) && /wrote 7,/.test(r.out) && /Build me a plant app/.test(r.out), 'sums up a round of work', r.out);
+  const good = '# Lessons\n\n## Now\n- **Do it once.** For: lead. Waste: 9 minutes. Count: times, 4. Last: new.\n\n## Taken out\n\n## Rounds\n- abc\n';
+  writeFileSync(notes, good); r = run(round, 'check'); const fine = r.ok;
+  writeFileSync(notes, good.replace('Count: times, 4. ', '')); r = run(round, 'check'); say(fine && !r.ok && /Count/.test(r.out), 'keeps the lessons file in order', r.out);
 } finally { rmSync(all, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
 console.log(bad ? `\n${bad} did not work on this computer.` : '\nEverything works on this computer.');
 process.exit(bad ? 1 : 0);

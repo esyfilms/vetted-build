@@ -27,6 +27,8 @@ Good habits are forgotten in a long project. A check that fails is not. So this 
 
 How to ask, plan, test first, debug, use worktrees and review code is Superpowers' work and is not repeated here. Where the two differ, this wins on three points. Never settle a product or look choice yourself and carry on in silence. The plan does not go to the person for its own yes: the first yes is to the design, in words and pictures they can follow, so write the plan and go on. And the menu for finishing the branch is not shown: step 9 asks one question that also says where the work will go, and their answer settles both. Without Superpowers, agree a short written plan first and write tests before code. `references/sources.md` says what came from where.
 
+**Before you start,** read `~/.vetted-build/lessons.md` if it is there: what earlier rounds learned about working with these skills. It changes how a step is done, never whether.
+
 ## Set up, once
 
 1. Read what the person gave you, all of it, and look in the folder: someone else may be working there. Say back who uses it, where, on which devices, how they will open it there, and what must never happen. An installed app and a web page are different answers. Ask only what changes the build, each with your suggestion.
@@ -65,6 +67,8 @@ Ten steps, none skipped because the change is small. Small changes are how a loo
 9. **Show the person.** `show` makes one page with every proof picture, what is new in the look and what was not checked. Send it somewhere they can really open it, ask one question, and end your message. Only an answer that comes after that page counts: `approved "their words"`. "Go with your suggestions" was a yes to a plan, not to something built afterwards. Any edit after the page means a new page. Only then does it go out.
 10. **Write it down** in `state.md` (short, replaced, one next action) and `log.md` (only added to), and commit.
 
+**Then look back, once.** When the request is finished, `lead-session` section 7: one fresh agent finds where these skills wasted effort and changes the lessons for the next round. If `lead-session` leads, it does this, not you. If it is not installed, leave it out and say so.
+
 Several platforms move together. A change is not done on one until it is done on all, or the person agreed otherwise.
 
 A new part, colour, size or picture that is on its way to them goes in with `lock --proposed "why"`: say it is new when you show it, and their yes in step 9 makes it the look. If the person cannot answer now, do the same, go as far as step 8 and stop. The gate staying shut is the right ending.
@@ -81,7 +85,7 @@ The most valuable moment there is, because it shows what every check and reviewe
    `by` is `brand`, `signs`, `maps` or a test command. Taste no check can see gets `"judgement": "why"` instead, and every reviewer is given that list.
 5. Praise is a rule too. When they say they love something, write it in `brand.md` as a thing to keep, so a redesign does not lose it.
 
-At the end of a stretch of work, reread their messages since the last time. Whatever they had to say twice becomes a check. If it would help other projects, propose the change to this skill and wait for a yes.
+At the end of a stretch of work, reread their messages since the last time. Whatever they had to say twice becomes a check. If it is about how the skills work and would help other projects, the look back puts it in the lessons. A change to the skill itself waits for a yes.
 
 ## Things that are never up to you
 

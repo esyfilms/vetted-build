@@ -7,6 +7,8 @@ description: Use when someone wants something new made, in code or not - an app,
 
 Most of the time the plain way is best. More process costs more and often finds nothing extra. So this skill decides three things, **how big, who leads, can it be undone**, and then gets out of the way.
 
+For anything more than Quick, read `~/.vetted-build/lessons.md` first if it is there: what earlier rounds learned about working with these skills. It changes how a step is done, never whether.
+
 ## 1. How big
 
 | Size | When | What happens |
@@ -92,6 +94,8 @@ Use the notes the project has. Never start a second set. None yet, and more than
 - When a new fact disagrees with an old note, change the note and say so. Never leave both. In a log that is only added to, add a line instead.
 - One word for one thing. If they and the project use a word differently, ask which is meant, and write it down.
 - What they had to say twice becomes a check that fails. A sentence in a file is the last choice.
+
+**After Normal or Large work**, once, and only one time when another skill already does it: `lead-session` section 7. One fresh agent looks at where the skills wasted effort, not at the work itself, and changes the lessons for next time.
 
 On a long project, now and then: which notes are out of date, disagree, or are linked from nowhere?
 
