@@ -1,0 +1,7 @@
+{
+  "name": "vetted-build",
+  "description": "Three skills that help Claude build an app that keeps its look, does what you asked, and is really tried before you are told it is done.",
+  "author": { "name": "esyfilms" },
+  "repository": "https://github.com/esyfilms/vetted-build",
+  "agents": ["./skills/lead-session/agents/piece-builder.md", "./skills/lead-session/agents/piece-reviewer.md"]
+}

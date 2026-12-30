@@ -1,0 +1,8 @@
+{
+  "name": "esyfilms",
+  "owner": { "name": "esyfilms" },
+  "description": "Skills for building apps that are really tried before they are called done.",
+  "plugins": [
+    { "name": "vetted-build", "source": "./", "description": "lead-session, super-build and vetted-build, with the screen checker." }
+  ]
+}
